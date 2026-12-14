@@ -1,0 +1,74 @@
+@model EmployeeManagementSystem.Models.Department
+
+@{
+    /* 1. Title ko descriptive 'Delete Department' kiya */
+    ViewData["Title"] = "Delete Department";
+}
+
+<!-- Safe 2026 Startup-Ready Style Framework -->
+<style>
+    body {
+        background-color: #e9ecef !important; /* Elegant slate grey design consistency */
+    }
+
+    .delete-wrapper {
+        padding: 4px 0 40px 0;
+    }
+
+    /* Danger action card panel logic mapping */
+    .delete-card-box {
+        background-color: white !important;
+        border-radius: 12px;
+        padding: 35px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        max-width: 600px; /* Components ko window me center matrix block dene ke liye */
+        margin: 30px auto 0 auto;
+    }
+</style>
+
+<div class="container delete-wrapper">
+
+    
+    <div class="delete-card-box shadow-sm border-top border-danger border-4">
+        <!-- Header Section -->
+        <h2 class="fw-bold text-danger mb-2">
+            <i class="bi bi-exclamation-triangle-fill"></i> Delete Department
+        </h2>
+        <p class="text-secondary fs-6 mb-4">Are you sure you want to delete this department permanently?</p>
+
+        <hr class="mb-4" />
+
+        <!-- Data Presentation layers matching your metadata schema attributes -->
+        <div class="row mb-4 align-items-center">
+            <div class="col-sm-4 mb-2 mb-sm-0">
+                <span class="fw-bold text-secondary">
+                    @Html.DisplayNameFor(model => model.DepartmentName):
+                </span>
+            </div>
+            <div class="col-sm-8">
+                <span class="fw-bold text-dark fs-5">
+                    <i class="bi bi-folder-x text-danger me-2"></i>
+                    @Html.DisplayFor(model => model.DepartmentName)
+                </span>
+            </div>
+        </div>
+
+        <hr class="mb-4" />
+
+        <!-- Form Controller Action parameters handler -->
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="d-flex gap-2">
+                <!-- 🔴 Danger execution action delete button -->
+                <button type="submit" class="btn btn-danger fw-bold px-4 shadow-sm">
+                    <i class="bi bi-trash-fill"></i> Delete
+                </button>
+                <a asp-action="Index" class="btn btn-secondary fw-bold px-4 shadow-sm text-decoration-none">
+                    <i class="bi bi-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </form>
+    </div>
+
+</div>

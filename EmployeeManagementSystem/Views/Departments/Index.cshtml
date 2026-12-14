@@ -1,0 +1,108 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Department>
+
+@{
+    /* 1. Title ko 'Index' se badalkar modern 'Departments' kiya */
+    ViewData["Title"] = "Departments";
+}
+
+<!-- Safe 2026 Startup-Ready Style Framework -->
+<style>
+    body {
+        background-color: #e9ecef !important; /* Elegant slate grey design consistency */
+    }
+
+    .departments-wrapper {
+        padding: 25px 0 40px 0;
+    }
+
+    /* Content layers box dashboard style logic */
+    .content-card-box {
+        background-color: white !important;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .table {
+        background-color: white !important;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+</style>
+
+<div class="container mt-4 departments-wrapper">
+
+    <!-- Header Actions Panel with clean typography -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold text-dark m-0">
+            <i class="bi bi-building text-primary"></i> Department Management
+        </h1>
+
+        <!-- 🔐 LOCK 1: Create New Department button sirf Admin ko dikhega, HR ko nahi -->
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-success fw-bold shadow-sm">
+                <i class="bi bi-plus-circle-fill"></i> Create New Department
+            </a>
+        }
+    </div>
+
+    <!-- Main Content Table Container -->
+    <div class="content-card-box">
+        <table class="table table-bordered table-striped table-hover m-0 shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width: 60%;">
+                        @Html.DisplayNameFor(model => model.DepartmentName)
+                    </th>
+                    <th style="width: 40%; text-align: center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-dark align-middle">
+                            <!-- 2026 Admin framework icons template injection -->
+                            <i class="bi bi-folder2-open text-secondary me-2"></i>
+                            @Html.DisplayFor(modelItem => item.DepartmentName)
+                        </td>
+                        <td style="text-align: center;" class="align-middle">
+                            <div class="d-flex justify-content-center gap-2">
+
+                                <!-- 🔐 LOCK 2: Edit button sirf Admin ko dikhega -->
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm fw-bold">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </a>
+                                }
+
+                                <!-- 🔓 Details button Admin aur HR dono dekh sakte hain -->
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white fw-bold">
+                                    <i class="bi bi-info-circle"></i> Details
+                                </a>
+
+                                <!-- 🔐 LOCK 3: Delete button sirf Admin ko dikhega -->
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm fw-bold">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Symmetrical back route node navigation button -->
+    <div class="mt-4">
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary shadow-sm text-decoration-none">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+</div>

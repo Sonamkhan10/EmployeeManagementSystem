@@ -1,0 +1,68 @@
+@model EmployeeManagementSystem.Models.Department
+
+@{
+    /* 1. Title ko descriptive 'Create Department' kiya */
+    ViewData["Title"] = "Create Department";
+}
+
+<!-- Safe 2026 Startup-Ready Style Framework -->
+<style>
+    body {
+        background-color: #e9ecef !important; /* Elegant slate grey design consistency */
+    }
+
+    .create-form-wrapper {
+        padding: 4px 0 40px 0;
+    }
+
+    /* Content input block card style logic */
+    .form-card-box {
+        background-color: white !important;
+        border-radius: 12px;
+        padding: 35px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        max-width: 550px; /* Form architecture ko center me block structure dene ke liye */
+        margin: 30px auto 0 auto;
+    }
+</style>
+
+<div class="container create-form-wrapper">
+
+    <div class="form-card-box shadow-sm">
+        <!-- Header Text Section -->
+        <h2 class="fw-bold text-dark mb-3">
+            <i class="bi bi-plus-circle-fill text-success"></i> Create Department
+        </h2>
+
+        <hr class="mb-4" />
+
+        <!-- Form Controller Action Pipeline -->
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-group mb-4">
+                <!-- Bootstrap form label tag template validation -->
+                <label asp-for="DepartmentName" class="form-label fw-bold text-secondary">Department Name</label>
+                <input asp-for="DepartmentName" class="form-control form-control-lg border-2" placeholder="e.g. IT, HR, Marketing" autocomplete="off" />
+                <span asp-validation-for="DepartmentName" class="text-danger small"></span>
+            </div>
+
+            <!-- Action Buttons Grid (Symmetrical with Bootstrap layout rules) -->
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-success fw-bold px-4 shadow-sm">
+                    <i class="bi bi-check-circle-fill"></i> Create
+                </button>
+                <a asp-action="Index" class="btn btn-secondary fw-bold px-4 shadow-sm text-decoration-none">
+                    <i class="bi bi-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,57 @@
+﻿@model X.PagedList.IPagedList<EmployeeManagementSystem.Models.Employee>
+
+
+
+<table class="table table-bordered table-striped table-hover shadow">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Salary</th>
+            <th>Department</th>
+            <th>Joining Date</th>
+            <th width="180" style="text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+
+                <td class="fw-bold text-dark">@item.Name</td>
+
+                <td>@item.Email</td>
+
+                <td class="fw-bold text-success">₹ @string.Format("{0:N0}", item.Salary)</td>
+
+                <td>@item.Department?.DepartmentName</td>
+
+                <td>@item.JoiningDate.ToString("dd-MM-yyyy")</td>
+
+                <td style="text-align: center;" class="align-middle">
+                    <!-- 🔐 LOCK: Actions block handling validation checks -->
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="d-flex justify-content-center gap-2">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm fw-bold">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a href="#" class="btn btn-danger btn-sm fw-bold delete-btn" data-id="@item.Id">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <!-- 🔓 Safe responsive template text badge for HR Manager role -->
+                        <span class="badge bg-secondary px-3 py-2">
+                            <i class="bi bi-lock-fill"></i> Read-Only
+                        </span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

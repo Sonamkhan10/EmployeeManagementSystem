@@ -1,0 +1,74 @@
+@model EmployeeManagementSystem.Models.Department
+
+@{
+    /* 1. Title ko descriptive 'Department Details' kiya */
+    ViewData["Title"] = "Department Details";
+}
+
+<!-- Safe 2026 Startup-Ready Style Framework -->
+<style>
+    body {
+        background-color: #e9ecef !important; /* Elegant slate grey design consistency */
+    }
+
+    .details-wrapper {
+        padding: 4px 0 40px 0;
+    }
+
+    /* Content block card style logic */
+    .details-card-box {
+        background-color: white !important;
+        border-radius: 12px;
+        padding: 35px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        max-width: 600px; /* Data blocks ko center me shape dene ke liye */
+        margin: 30px auto 0 auto;
+    }
+</style>
+
+<div class="container details-wrapper">
+
+    <div class="details-card-box shadow-sm">
+        <!-- Header Text Section -->
+        <h2 class="fw-bold text-dark mb-3">
+            <i class="bi bi-info-circle-fill text-info"></i> Department Details
+        </h2>
+
+        <hr class="mb-4" />
+
+        <!-- Data Presentation matching your default schema metadata parameters -->
+        <div class="row mb-4 align-items-center">
+            <div class="col-sm-4 mb-2 mb-sm-0">
+                <span class="fw-bold text-secondary">
+                    @Html.DisplayNameFor(model => model.DepartmentName):
+                </span>
+            </div>
+            <div class="col-sm-8">
+                <span class="fw-bold text-dark fs-5">
+                    <i class="bi bi-folder2-open text-primary me-2"></i>
+                    @Html.DisplayFor(model => model.DepartmentName)
+                </span>
+            </div>
+        </div>
+
+        <hr class="mb-4" />
+
+        <!-- Action Buttons Grid (Symmetrical with Blue Primary execution) -->
+        <div class="d-flex gap-2">
+
+            <!-- 🔐 LOCK: Blue Edit button sirf Admin ko dikhega, HR user ke liye completely hide rahega -->
+            @if (User.IsInRole("Admin"))
+            {
+                <!-- 🔵 Blue (btn-primary) button as requested by you -->
+                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary fw-bold px-4 shadow-sm">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+            }
+
+            <a asp-action="Index" class="btn btn-secondary fw-bold px-4 shadow-sm text-decoration-none">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+
+</div>

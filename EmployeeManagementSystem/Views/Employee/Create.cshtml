@@ -1,0 +1,93 @@
+﻿@model EmployeeManagementSystem.Models.Employee
+
+@{
+    ViewData["Title"] = "Create Employee";
+}
+
+<!-- Safe 2026 Startup-Ready Style Framework Injection -->
+<style>
+    body {
+        background-color: #e9ecef !important; /* Elegant slate grey design consistency */
+    }
+
+    .create-employee-wrapper {
+        padding: 5px 0 50px 0;
+    }
+
+    /* Form architecture container layer logic */
+    .form-card-box {
+        background-color: white !important;
+        border-radius: 12px;
+        padding: 35px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        max-width: 650px; /* Inputs ko window me centered block shape dene ke liye */
+        margin: 30px auto 0 auto;
+    }
+</style>
+
+<div class="container create-employee-wrapper">
+
+    <div class="form-card-box shadow-sm">
+        <!-- Header Section Typography -->
+        <h2 class="fw-bold text-dark mb-3">
+            <i class="bi bi-person-plus-fill text-success"></i> Add New Employee
+        </h2>
+
+        <hr class="mb-4" />
+
+        <!-- Operational Form Pipeline -->
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label fw-bold text-secondary">Name</label>
+                <input asp-for="Name" class="form-control border-2" placeholder="Enter full name" autocomplete="off" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-bold text-secondary">Email address</label>
+                <input asp-for="Email" type="email" class="form-control border-2" placeholder="name@company.com" autocomplete="off" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Salary" class="form-label fw-bold text-secondary">Salary (₹)</label>
+                <input asp-for="Salary" class="form-control border-2" placeholder="e.g. 50000" autocomplete="off" />
+                <span asp-validation-for="Salary" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DepartmentId" class="form-label fw-bold text-secondary">Department Assignment</label>
+                <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-select border-2">
+                    <option value="">-- Select Department --</option>
+                </select>
+                <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="JoiningDate" class="form-label fw-bold text-secondary">Joining Date</label>
+                <input asp-for="JoiningDate" type="date" class="form-control border-2" />
+                <span asp-validation-for="JoiningDate" class="text-danger small"></span>
+            </div>
+
+            <!-- Action Buttons Grid (Symmetrical with your design layout parameters) -->
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-success fw-bold px-4 shadow-sm">
+                    <i class="bi bi-check-circle-fill"></i> Save Employee
+                </button>
+                <a asp-action="Index" class="btn btn-secondary fw-bold px-4 shadow-sm text-decoration-none">
+                    <i class="bi bi-arrow-left"></i> Back to List
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

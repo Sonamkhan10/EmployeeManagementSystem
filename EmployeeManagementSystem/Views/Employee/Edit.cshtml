@@ -1,0 +1,95 @@
+﻿@model EmployeeManagementSystem.Models.Employee
+
+@{
+    /* 1. Title tag inject kiya global consistency ke liye */
+    ViewData["Title"] = "Edit Employee";
+}
+
+<!-- Safe 2026 Startup-Ready Style Framework -->
+<style>
+    body {
+        background-color: #e9ecef !important; /* Elegant slate grey background framework */
+    }
+
+    .edit-employee-wrapper {
+        padding: 4px 0 50px 0;
+    }
+
+    /* Content components container modular layout */
+    .form-card-box {
+        background-color: white !important;
+        border-radius: 12px;
+        padding: 35px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        max-width: 650px; /* Form architecture ko center me neat and clean block rakhne ke liye */
+        margin: 30px auto 0 auto;
+    }
+</style>
+
+<div class="container edit-employee-wrapper">
+
+    <div class="form-card-box shadow-sm">
+        <!-- Header Typography Section -->
+        <h2 class="fw-bold text-dark mb-3">
+            <i class="bi bi-pencil-square text-primary"></i> Edit Employee Details
+        </h2>
+
+        <hr class="mb-4" />
+
+        <!-- Operational Form Pipeline Controller Route -->
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label fw-bold text-secondary">Name</label>
+                <input asp-for="Name" class="form-control border-2" placeholder="Enter full name" autocomplete="off" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-bold text-secondary">Email address</label>
+                <input asp-for="Email" type="email" class="form-control border-2" placeholder="name@company.com" autocomplete="off" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Salary" class="form-label fw-bold text-secondary">Salary (₹)</label>
+                <!-- 💡 Value expression configuration parameter filters out the floating decimal point kachra -->
+                <input asp-for="Salary" class="form-control border-2" value="@String.Format("{0:F0}", Model.Salary)" placeholder="e.g. 50000" autocomplete="off" />
+                <span asp-validation-for="Salary" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DepartmentId" class="form-label fw-bold text-secondary">Department Assignment</label>
+                <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-select border-2">
+                    <option value="">-- Select Department --</option>
+                </select>
+                <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="JoiningDate" class="form-label fw-bold text-secondary">Joining Date</label>
+                <input asp-for="JoiningDate" type="date" class="form-control border-2" />
+                <span asp-validation-for="JoiningDate" class="text-danger small"></span>
+            </div>
+
+            <!-- Action Buttons Grid (Symmetrical with Blue Primary execution) -->
+            <div class="d-flex gap-2 mt-4">
+                <!-- 🔵 Blue (btn-primary) main button structure mapping -->
+                <button type="submit" class="btn btn-primary fw-bold px-4 shadow-sm">
+                    <i class="bi bi-check-circle-fill"></i> Update
+                </button>
+                <a asp-action="Index" class="btn btn-secondary fw-bold px-4 shadow-sm text-decoration-none">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

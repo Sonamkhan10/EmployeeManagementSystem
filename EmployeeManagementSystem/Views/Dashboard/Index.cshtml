@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    body {
+        /* background-size: cover; ki jagah 100% 100% use kiya hai taaki image ya color window me fit ho jaye aur zoom na lage */
+        background: #e9ecef !important;
+        background-size: 100% 100% !important;
+        background-attachment: fixed !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    .dashboard-content-wrapper {
+        padding: 20px 0;
+    }
+
+    .table {
+        background-color: white !important;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+</style>
+
+<div class="container mt-4 dashboard-content-wrapper">
+    <!-- Aapka baaki saara cards aur tables ka code yahan rahega -->
+
+
+    <h1 class="mb-4 fw-bold">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </h1>
+
+    <div class="row g-4">
+
+        <!-- 1. Total Salary Card (Commas lagane aur .00 hatane ke liye) -->
+        <div class="col-md-3">
+            <div class="card shadow border-0 bg-success text-white">
+                <div class="card-body">
+                    <h6>Total Salary</h6>
+                    <h2>₹ @string.Format("{0:N0}", ViewBag.TotalSalary)</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Average Salary Card (Isme bhi commas lagane ke liye standard format use kiya hai) -->
+        <div class="col-md-3">
+            <div class="card shadow border-0 bg-warning text-dark">
+                <div class="card-body">
+                    <h6>Average Salary</h6>
+                    <h2>₹ @string.Format("{0:N0}", Math.Round((decimal)ViewBag.AverageSalary))</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Highest Salary Card (Commas lagane aur .00 hatane ke liye) -->
+        <div class="col-md-3">
+            <div class="card shadow border-0 bg-danger text-white">
+                <div class="card-body">
+                    <h6>Highest Salary</h6>
+                    <h2>₹ @string.Format("{0:N0}", ViewBag.HighestSalary)</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+        
+<div>
+    <hr class="my-5" />
+
+    <h3 class="mb-3">
+        <i class="bi bi-people-fill"></i> Recent Employees
+    </h3>
+
+    <div class="d-flex gap-3 mb-4">
+
+        <a asp-controller="Employee"
+           asp-action="Create"
+           class="btn btn-success">
+            <i class="bi bi-person-plus-fill"></i> Add Employee
+        </a>
+
+        <a asp-controller="Employee"
+           asp-action="Index"
+           class="btn btn-primary">
+            <i class="bi bi-people-fill"></i> View Employees
+        </a>
+
+        <a asp-controller="Dashboard"
+           asp-action="Reports"
+           class="btn btn-warning text-dark">
+            <i class="bi bi-bar-chart-fill"></i> Reports
+        </a>
+
+        <a asp-controller="Departments"
+           asp-action="Index"
+           class="btn btn-warning text-dark">
+            <i class="bi bi-building"></i> Departments
+        </a>
+
+    </div>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var employee in ViewBag.RecentEmployees)
+            {
+                <tr>
+                    <td>@employee.Id</td>
+                    <td>@employee.Name</td>
+                    <td>@employee.Email</td>
+
+                    <td>₹ @string.Format("{0:N0}", employee.Salary)</td>
+                </tr>
+            }
+        </tbody>
+
+
+    </table>
+
+</div>

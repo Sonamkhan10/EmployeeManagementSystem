@@ -1,0 +1,154 @@
+﻿@model IEnumerable<EmployeeManagementSystem.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<!-- 🎨 2026 Core Edge-to-Edge Absolute Layout Override Framework -->
+<style>
+    /* 🔥 CRITICAL FIX: Breaks out of the main layout container to force absolute edge-to-edge viewing */
+    main.container, .container, [role="main"] {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Full-window viewport settings with Premium Light Grey consistency */
+.employee-page {
+    width: 100vw !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 40px 20px 80px 20px;
+    /* 🔥 Fix: Background image ko hatakar solid premium enterprise light grey rang apply kiya */
+    background: #e9ecef !important; 
+}
+
+
+
+    /* Isolated content container panel with structural tracking borders */
+    .employee-content {
+        background-color: rgba(255, 255, 255, 0.96);
+        border-radius: 14px;
+        padding: 35px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+        max-width: 1400px; /* Keeps your table beautifully compact inside the full screen image */
+        margin: 0 auto; /* Perfectly centers the white card over the stretched background */
+    }
+</style>
+
+<div class="employee-page">
+
+    <div class="employee-content">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2 class="employee-title fw-bold text-dark m-0">
+                <i class="bi bi-people-fill text-primary"></i>
+                Employee List
+            </h2>
+
+            <div class="d-flex align-items-center">
+
+                <form class="d-flex me-2" onsubmit="return false;">
+                    <input type="text"
+                           id="searchBox"
+                           class="form-control"
+                           placeholder="Search by Name..."
+                           autocomplete="off" />
+                </form>
+
+                <!-- 🔐 LOCK: Add New Employee button sirf Admin ko dikhega, HR ko nahi -->
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Create" class="btn btn-success fw-bold shadow-sm">
+                        <i class="bi bi-person-plus-fill"></i>
+                        Add New Employee
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+        <div id="employeeTable">
+            <partial name="_EmployeeTable" model="Model" />
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <script>
+        $(document).on("click", ".delete-btn", function(e) {
+
+            e.preventDefault();
+
+            var id = $(this).data("id");
+
+            Swal.fire({
+                title: "Are you sure?",
+                text: "This employee will be deleted permanently.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Yes, Delete"
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    $.ajax({
+                        url: '/Employee/DeleteEmployee',
+                        type: 'POST',
+                        data: { id: id },
+
+                        success: function(response) {
+
+                            if (response.success) {
+
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Deleted!',
+                                    text: 'Employee deleted successfully.',
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                }).then(() => {
+
+                                    location.reload();
+
+                                });
+
+                            }
+
+                        }
+                    });
+
+                }
+
+            });
+
+        });
+
+        $("#searchBox").on("keyup", function() {
+
+            var searchValue = $(this).val();
+
+            $.ajax({
+
+                url: '/Employee/Index',
+                type: 'GET',
+                data: { search: searchValue },
+
+                success: function(result) {
+                    $("#employeeTable").html(result);
+                }
+
+            });
+
+        });
+    </script>
+}
